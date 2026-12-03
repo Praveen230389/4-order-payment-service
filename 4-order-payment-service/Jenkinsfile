@@ -1,0 +1,11 @@
+@Library('jenkins-shared-library@main') _
+
+buildAndDeployService(
+  serviceName: 'order-payment',
+  ecrRepo: 'ecommerce-order-payment',
+  helmValuesFile: 'helm-charts/ecommerce-microservice-chart/values-orders.yaml',
+  awsRegion: 'ap-south-1',
+  testCommand: 'python3 -m py_compile app/main.py',
+  sonarProjectKey: 'ecommerce-order-payment-service',
+  gitopsRepoUrl: 'github.com/your-org/5-gitops-infra-and-helm.git'
+)
